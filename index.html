@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muff Joyería — Catálogo</title>
+    <meta property="og:title" content="Muff ✦ Joyería" />
+    <meta
+      property="og:description"
+      content="Joyería de acero 316L · Descubre nuestra colección"
+    />
+    <meta name="theme-color" content="#4a3728" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #faf6f1;
+        --rose: #c9857a;
+        --rose-light: #e8b4ad;
+        --rose-deep: #9e5c52;
+        --gold: #c4a265;
+        --gold-light: #e2cead;
+        --brown: #4a3728;
+        --brown-light: #7a6458;
+        --white: #fff;
+        --text: #2c1e17;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--cream);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      /* ── HEADER ── */
+      .header {
+        background: var(--brown);
+        padding: 0;
+        text-align: center;
+        position: relative;
+      }
+      .header-top {
+        padding: 28px 20px 18px;
+      }
+      .header-logo {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 48px;
+        font-weight: 300;
+        font-style: italic;
+        color: var(--gold-light);
+        letter-spacing: 8px;
+        line-height: 1;
+      }
+      .header-logo span {
+        color: var(--rose-light);
+        font-weight: 600;
+        font-style: normal;
+      }
+      .header-sub {
+        font-size: 10px;
+        letter-spacing: 6px;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-top: 6px;
+      }
+      .header-divider {
+        width: 60px;
+        height: 1px;
+        background: var(--rose-light);
+        margin: 10px auto 12px;
+        opacity: 0.6;
+      }
+      .header-tagline {
+        font-size: 12px;
+        color: var(--rose-light);
+        opacity: 0.8;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+      }
+      .header-wave {
+        width: 100%;
+        display: block;
+        margin-bottom: -2px;
+      }
+      .header-bar {
+        background: var(--gold);
+        height: 3px;
+      }
+
+      /* ── FILTROS ── */
+      .filters {
+        display: flex;
+        gap: 8px;
+        padding: 16px 14px 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .filters::-webkit-scrollbar {
+        display: none;
+      }
+      .filter-btn {
+        flex-shrink: 0;
+        padding: 7px 16px;
+        border-radius: 20px;
+        border: 1.5px solid var(--gold-light);
+        background: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--brown-light);
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .filter-btn.active {
+        background: var(--brown);
+        border-color: var(--brown);
+        color: var(--gold-light);
+      }
+
+      /* ── GRID ── */
+      .grid-section {
+        padding: 8px 12px 20px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      @media (min-width: 480px) {
+        .grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (min-width: 700px) {
+        .grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .card {
+        background: var(--white);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 2px 16px rgba(74, 55, 40, 0.1);
+        border: 1px solid rgba(196, 162, 101, 0.18);
+        cursor: pointer;
+        transition:
+          transform 0.18s,
+          box-shadow 0.18s;
+        position: relative;
+      }
+      .card:active {
+        transform: scale(0.97);
+      }
+      .card-img-wrap {
+        position: relative;
+        width: 100%;
+        padding-bottom: 100%;
+        overflow: hidden;
+        background: linear-gradient(135deg, #fdf6ee, #f0e4cc);
+      }
+      .card-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s;
+      }
+      .card:hover .card-img {
+        transform: scale(1.04);
+      }
+      .card-emoji-box {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+      }
+      .card-body {
+        padding: 10px 10px 12px;
+      }
+      .card-name {
+        font-weight: 500;
+        font-size: 13px;
+        color: var(--brown);
+        line-height: 1.3;
+        margin-bottom: 3px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .card-desc {
+        font-size: 11px;
+        color: var(--brown-light);
+        line-height: 1.4;
+        margin-bottom: 6px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+      }
+      .card-price {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--rose-deep);
+      }
+      .card-wa {
+        background: #25d366;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 5px 9px;
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-family: "DM Sans", sans-serif;
+        transition: background 0.2s;
+        white-space: nowrap;
+      }
+      .card-wa:active {
+        background: #1da851;
+      }
+      .card-wa svg {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
+      }
+      .stock-zero-overlay {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        background: rgba(44, 30, 23, 0.75);
+        color: var(--gold-light);
+        font-size: 10px;
+        padding: 3px 8px;
+        border-radius: 10px;
+        letter-spacing: 0.5px;
+      }
+
+      /* ── MODAL ── */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(44, 30, 23, 0.65);
+        z-index: 300;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal {
+        background: var(--white);
+        border-radius: 24px 24px 0 0;
+        width: 100%;
+        max-width: 480px;
+        max-height: 92vh;
+        overflow-y: auto;
+        animation: up 0.3s ease;
+      }
+      @keyframes up {
+        from {
+          transform: translateY(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      .modal-img-wrap {
+        width: 100%;
+        padding-bottom: 72%;
+        position: relative;
+        background: linear-gradient(135deg, #fdf6ee, #f0e4cc);
+      }
+      .modal-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 24px 24px 0 0;
+      }
+      .modal-emoji {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 72px;
+        border-radius: 24px 24px 0 0;
+      }
+      .modal-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(44, 30, 23, 0.55);
+        border: none;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+      }
+      .modal-body {
+        padding: 18px 20px 32px;
+      }
+      .modal-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--brown);
+        margin-bottom: 4px;
+      }
+      .modal-desc {
+        font-size: 13px;
+        color: var(--brown-light);
+        line-height: 1.6;
+        margin-bottom: 14px;
+      }
+      .modal-price {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 32px;
+        font-weight: 600;
+        color: var(--rose-deep);
+        margin-bottom: 16px;
+      }
+      .modal-wa-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 14px;
+        background: #25d366;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .modal-wa-btn:active {
+        background: #1da851;
+      }
+      .modal-wa-btn svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      /* ── EMPTY / LOADING ── */
+      .empty {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--brown-light);
+      }
+      .empty-icon {
+        font-size: 48px;
+        margin-bottom: 12px;
+      }
+      .loading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 60vh;
+        gap: 16px;
+      }
+      .loading-logo {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 36px;
+        font-style: italic;
+        color: var(--brown);
+        letter-spacing: 6px;
+      }
+      .loading-logo span {
+        color: var(--rose);
+      }
+      .dots {
+        display: flex;
+        gap: 7px;
+      }
+      .dots div {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        animation: bounce 1.2s infinite;
+      }
+      .dots div:nth-child(1) {
+        background: var(--rose-light);
+      }
+      .dots div:nth-child(2) {
+        background: var(--gold);
+        animation-delay: 0.2s;
+      }
+      .dots div:nth-child(3) {
+        background: var(--rose);
+        animation-delay: 0.4s;
+      }
+      @keyframes bounce {
+        0%,
+        80%,
+        100% {
+          transform: scale(0.7);
+          opacity: 0.5;
+        }
+        40% {
+          transform: scale(1.2);
+          opacity: 1;
+        }
+      }
+
+      /* ── FOOTER ── */
+      .footer {
+        background: var(--brown);
+        text-align: center;
+        padding: 20px 16px 28px;
+        margin-top: 24px;
+      }
+      .footer-logo {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 22px;
+        font-style: italic;
+        color: var(--gold-light);
+        letter-spacing: 4px;
+        margin-bottom: 6px;
+      }
+      .footer-logo span {
+        color: var(--rose-light);
+      }
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .footer-link {
+        color: var(--gold);
+        font-size: 12px;
+        text-decoration: none;
+        opacity: 0.85;
+        letter-spacing: 0.5px;
+      }
+      .footer-link:hover {
+        opacity: 1;
+      }
+      .footer-copy {
+        font-size: 10px;
+        color: var(--brown-light);
+        margin-top: 12px;
+        opacity: 0.6;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-top">
+        <div class="header-logo"><span>muff</span> ✦</div>
+        <div class="header-sub">Joyería</div>
+        <div class="header-divider"></div>
+        <div class="header-tagline">
+          Acero 316L · Diseños únicos · Lima, Perú
+        </div>
+      </div>
+      <div class="header-bar"></div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filters" id="filters">
+      <button class="filter-btn active" onclick="filtrar('todos')">
+        ✦ Todo
+      </button>
+      <button class="filter-btn" onclick="filtrar('💍')">💍 Anillos</button>
+      <button class="filter-btn" onclick="filtrar('📿')">📿 Collares</button>
+      <button class="filter-btn" onclick="filtrar('✨')">✨ Aretes</button>
+      <button class="filter-btn" onclick="filtrar('💎')">💎 Pulseras</button>
+      <button class="filter-btn" onclick="filtrar('🌸')">🌸 Otros</button>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid-section">
+      <div id="grid-content">
+        <div class="loading">
+          <div class="loading-logo"><span>muff</span> ✦</div>
+          <div class="dots">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="footer-logo"><span>muff</span> ✦ joyería</div>
+      <div class="footer-links">
+        <a
+          class="footer-link"
+          href="https://instagram.com/Muff.pe"
+          target="_blank"
+          >📸 @Muff.pe</a
+        >
+        <a class="footer-link" href="https://wa.me/51934945541" target="_blank"
+          >💬 WhatsApp</a
+        >
+      </div>
+      <div class="footer-copy">© 2025 Muff Joyería · Lima, Perú</div>
+    </div>
+
+    <!-- MODAL DETALLE -->
+    <div class="modal-overlay" id="modal">
+      <div class="modal" id="modal-inner">
+        <div class="modal-img-wrap" id="modal-img-wrap">
+          <button class="modal-close" onclick="cerrarModal()">✕</button>
+          <div class="modal-emoji" id="modal-emoji"></div>
+          <img
+            class="modal-img"
+            id="modal-img"
+            src=""
+            alt=""
+            style="display: none"
+          />
+        </div>
+        <div class="modal-body">
+          <div class="modal-name" id="modal-name"></div>
+          <div class="modal-desc" id="modal-desc"></div>
+          <div class="modal-price" id="modal-price"></div>
+          <button class="modal-wa-btn" id="modal-wa">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+              />
+              <path
+                d="M12 0C5.373 0 0 5.373 0 12c0 2.124.553 4.122 1.522 5.859L.057 23.286a.75.75 0 00.921.921l5.427-1.465A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.96 0-3.797-.5-5.4-1.375l-.388-.22-3.998 1.079 1.079-3.998-.22-.388A9.953 9.953 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"
+              />
+            </svg>
+            Pedir por WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+      import {
+        getDatabase,
+        ref,
+        onValue,
+      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyA_PPd4cYrMKYiM_CpZxC5p1sZTP7KnCGM",
+        authDomain: "muff-app.firebaseapp.com",
+        databaseURL: "https://muff-app-default-rtdb.firebaseio.com",
+        projectId: "muff-app",
+        storageBucket: "muff-app.firebasestorage.app",
+        messagingSenderId: "412493639284",
+        appId: "1:412493639284:web:b34434d6f23056115fab21",
+      };
+
+      const db = getDatabase(initializeApp(firebaseConfig));
+      const WA = "51934945541";
+      let productos = {};
+      let filtroActual = "todos";
+      let modalProducto = null;
+
+      onValue(ref(db, "productos"), (snap) => {
+        productos = snap.val() || {};
+        renderGrid();
+      });
+
+      window.filtrar = (cat) => {
+        filtroActual = cat;
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        event.target.classList.add("active");
+        renderGrid();
+      };
+
+      function renderGrid() {
+        const el = document.getElementById("grid-content");
+        let entries = Object.entries(productos).filter(
+          ([, p]) => p.visible !== false,
+        );
+
+        if (filtroActual !== "todos") {
+          entries = entries.filter(([, p]) => p.emoji === filtroActual);
+        }
+
+        if (!entries.length) {
+          el.innerHTML = `<div class="empty"><div class="empty-icon">💍</div><div>Pronto tendremos novedades ✨</div></div>`;
+          return;
+        }
+
+        el.innerHTML = `<div class="grid">${entries.map(([id, p]) => cardHTML(id, p)).join("")}</div>`;
+      }
+
+      function cardHTML(id, p) {
+        const agotado = p.stock === 0;
+        const imgPart = p.foto
+          ? `<img class="card-img" src="${p.foto}" alt="${p.nombre}" loading="lazy"/>`
+          : `<div class="card-emoji-box">${p.emoji}</div>`;
+        const waMsg = encodeURIComponent(
+          `Hola! Me interesa: *${p.nombre}* (S/ ${p.precio.toFixed(2)}) 💍`,
+        );
+        return `
+      <div class="card" onclick="abrirModal('${id}')">
+        <div class="card-img-wrap">
+          ${imgPart}
+          ${agotado ? '<div class="stock-zero-overlay">Agotado</div>' : ""}
+        </div>
+        <div class="card-body">
+          <div class="card-name">${p.nombre}</div>
+          ${p.desc ? `<div class="card-desc">${p.desc}</div>` : ""}
+          <div class="card-footer">
+            <div class="card-price">S/ ${p.precio.toFixed(2)}</div>
+            ${
+              !agotado
+                ? `<button class="card-wa" onclick="event.stopPropagation();pedirWA('${id}')">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.553 4.122 1.522 5.859L.057 23.286a.75.75 0 00.921.921l5.427-1.465A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.96 0-3.797-.5-5.4-1.375l-.388-.22-3.998 1.079 1.079-3.998-.22-.388A9.953 9.953 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+              Pedir
+            </button>`
+                : ""
+            }
+          </div>
+        </div>
+      </div>`;
+      }
+
+      window.abrirModal = (id) => {
+        const p = productos[id];
+        if (!p) return;
+        modalProducto = { id, ...p };
+
+        document.getElementById("modal-name").textContent = p.nombre;
+        document.getElementById("modal-desc").textContent = p.desc || "";
+        document.getElementById("modal-desc").style.display = p.desc
+          ? "block"
+          : "none";
+        document.getElementById("modal-price").textContent =
+          `S/ ${p.precio.toFixed(2)}`;
+
+        const img = document.getElementById("modal-img");
+        const emoji = document.getElementById("modal-emoji");
+        if (p.foto) {
+          img.src = p.foto;
+          img.style.display = "block";
+          emoji.style.display = "none";
+        } else {
+          img.style.display = "none";
+          emoji.textContent = p.emoji;
+          emoji.style.display = "flex";
+        }
+
+        const waBtn = document.getElementById("modal-wa");
+        if (p.stock === 0) {
+          waBtn.textContent = "Producto agotado 😔";
+          waBtn.style.background = "#aaa";
+          waBtn.onclick = null;
+        } else {
+          waBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.553 4.122 1.522 5.859L.057 23.286a.75.75 0 00.921.921l5.427-1.465A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.96 0-3.797-.5-5.4-1.375l-.388-.22-3.998 1.079 1.079-3.998-.22-.388A9.953 9.953 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg> Pedir por WhatsApp`;
+          waBtn.style.background = "#25D366";
+          waBtn.onclick = () => pedirWA(id);
+        }
+
+        document.getElementById("modal").classList.add("open");
+        document.body.style.overflow = "hidden";
+      };
+
+      window.cerrarModal = () => {
+        document.getElementById("modal").classList.remove("open");
+        document.body.style.overflow = "";
+      };
+
+      window.pedirWA = (id) => {
+        const p = productos[id];
+        if (!p) return;
+        const msg = encodeURIComponent(
+          `Hola! Me interesa: *${p.nombre}* — S/ ${p.precio.toFixed(2)} 💍\n¿Está disponible?`,
+        );
+        window.open(`https://wa.me/${WA}?text=${msg}`, "_blank");
+      };
+
+      // Cerrar modal al tocar fuera
+      document.getElementById("modal").addEventListener("click", (e) => {
+        if (e.target === document.getElementById("modal")) cerrarModal();
+      });
+    </script>
+  </body>
+</html>
